@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- MO2 profiles, the Data folder they make and the load order: a copy of what Skyrim Stability Tester uses. -->
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" />
+  </ItemGroup>
+
+</Project>

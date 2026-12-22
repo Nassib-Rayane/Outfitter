@@ -1,0 +1,15 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Product>Outfitter</Product>
+    <Deterministic>true</Deterministic>
+    <!-- MO2 enters the programs it starts by a jump that hardware shadow stacks forbid: with them, they crash before their first line. -->
+    <CETCompat>false</CETCompat>
+  </PropertyGroup>
+
+</Project>

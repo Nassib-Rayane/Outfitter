@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Outfitter.View3D</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The drawing loops are too slow to turn without it, and nobody debugs the rest here. -->
+    <Optimize>true</Optimize>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Outfitter.Core\Outfitter.Core.csproj" />
+    <ProjectReference Include="..\Stt.Nif\Stt.Nif.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Outfitter.Tests" />
+  </ItemGroup>
+
+</Project>

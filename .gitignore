@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+work/
+native/*/build/
+*.log
+# In-game checks tied to one PC
+tools/

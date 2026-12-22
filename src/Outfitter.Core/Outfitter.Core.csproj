@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Outfitter.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stt.Vfs\Stt.Vfs.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Outfitter.Tests" />
+  </ItemGroup>
+
+</Project>

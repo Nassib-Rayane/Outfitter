@@ -1,0 +1,78 @@
+<UserControl x:Class="Outfitter.App.Views.GroupsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4,10,4,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="0,0,12,0">
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <Button DockPanel.Dock="Right" Content="Show" Command="{Binding AddGroupCommand}" Margin="6,0,0,0" />
+                <TextBox Text="{Binding NewGroup, UpdateSourceTrigger=PropertyChanged}" ToolTip="A faction, race, class or keyword EditorID, or part of a name">
+                    <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding AddGroupCommand}" /></TextBox.InputBindings>
+                </TextBox>
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Muted}" Text="Another faction, race, keyword or name:" Margin="0,8,0,2" />
+            <ListBox ItemsSource="{Binding Groups}" SelectedItem="{Binding Selected}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource ShortItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+        </DockPanel>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,8">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <ComboBox SelectedIndex="{Binding Sex}" MinWidth="130">
+                        <ComboBoxItem Content="Everyone" />
+                        <ComboBoxItem Content="Women only" />
+                        <ComboBoxItem Content="Men only" />
+                    </ComboBox>
+                    <Button Content="Add an outfit..." Command="{Binding AddOutfitCommand}" Style="{DynamicResource AccentButtonStyle}" Margin="8,0,0,0" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="{Binding Report.Name}" />
+                    <TextBlock Style="{StaticResource Muted}" Text="{Binding Summary}" Margin="0,2,12,0" />
+                </StackPanel>
+            </DockPanel>
+            <DataGrid Grid.Row="1" Style="{StaticResource Table}" ItemsSource="{Binding Report.Distributed}" SelectedItem="{Binding Outfit}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Share" Width="170" SortMemberPath="Percent">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="8,0,4,0">
+                                    <TextBlock DockPanel.Dock="Right" Width="60" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding Percent, Converter={StaticResource Percent}}" />
+                                    <ProgressBar Value="{Binding Percent, Mode=OneWay}" Maximum="{Binding DataContext.BarMaximum, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Outfit" Binding="{Binding Name}" ElementStyle="{StaticResource Cell}" Width="3*" />
+                    <DataGridTextColumn Header="From mod" Binding="{Binding Mod}" ElementStyle="{StaticResource Cell}" Width="3*" />
+                    <DataGridTextColumn Header="Lines" Binding="{Binding Lines.Count, Mode=OneWay}" ElementStyle="{StaticResource Number}" Width="60" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Grid.Row="2" Style="{StaticResource Section}" Text="{Binding Outfit.Name, StringFormat=Lines giving {0}, FallbackValue='Their own outfits', TargetNullValue='Their own outfits'}" />
+            <DataGrid Grid.Row="3" Style="{StaticResource Table}" ItemsSource="{Binding Lines}" SelectedItem="{Binding Line}" Visibility="{Binding Outfit, Converter={StaticResource Shown}}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Share" Binding="{Binding Percent, Converter={StaticResource Percent}}" SortMemberPath="Percent" ElementStyle="{StaticResource Number}" Width="80" />
+                    <DataGridTextColumn Header="Chance written" Binding="{Binding Line.Declared, Converter={StaticResource Percent}}" SortMemberPath="Line.Declared" ElementStyle="{StaticResource Number}" Width="120" />
+                    <DataGridTextColumn Header="Handed out by" Binding="{Binding Line.Mod}" ElementStyle="{StaticResource Cell}" Width="2*" />
+                    <DataGridTextColumn Header="File" Binding="{Binding Line.File}" ElementStyle="{StaticResource Cell}" Width="2*" />
+                    <DataGridTemplateColumn Header="State" Width="150" CellTemplate="{StaticResource LineStateCell}" SortMemberPath="Line.State" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <DataGrid Grid.Row="3" Style="{StaticResource Table}" ItemsSource="{Binding Report.Defaults}" SelectedItem="{Binding Own}" Visibility="{Binding Outfit, Converter={StaticResource Shown}, ConverterParameter=not}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Share" Binding="{Binding Percent, Converter={StaticResource Percent}}" SortMemberPath="Percent" ElementStyle="{StaticResource Number}" Width="80" />
+                    <DataGridTextColumn Header="Outfit" Binding="{Binding Name}" ElementStyle="{StaticResource Cell}" Width="*" />
+                    <DataGridTextColumn Header="From mod" Binding="{Binding Mod}" ElementStyle="{StaticResource Cell}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>
